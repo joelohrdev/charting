@@ -1,0 +1,51 @@
+Name,Gender,birth_date,mrn,room,admission_date,Attending md,Diagnosis,Diet order,Activity level,Procedure,Status,Isolation,Unit
+Sarah Mitchell,Female,1957-03-15,MRN-10234,401-A,2025-11-06 14:30,Dr. James Reynolds,Acute Myocardial Infarction,Cardiac Diet - Low Sodium,Bed Rest,Cardiac Catheterization,Critical,Standard,CCU
+Michael Chen,Male,1971-07-22,MRN-10235,302-B,2025-11-05 08:15,Dr. Maria Garcia,Type 2 Diabetes - Uncontrolled,Diabetic Diet - 1800 cal,Ambulatory,Blood Glucose Monitoring,Stable,Standard,Med-Surg
+Jennifer Thompson,Female,1983-01-18,MRN-10236,205-A,2025-11-07 22:45,Dr. Robert Klein,Community Acquired Pneumonia,Regular Diet,Ambulatory with Assist,IV Antibiotics,Fair,Droplet,Med-Surg
+David Martinez,Male,1954-05-30,MRN-10237,501-C,2025-11-04 11:20,Dr. Emily Watson,Hip Fracture - Post Op Day 2,Mechanical Soft,Chair/Bedside,Total Hip Replacement,Stable,Standard,Orthopedics
+Lisa Anderson,Female,1966-09-12,MRN-10238,403-B,2025-11-08 03:30,Dr. James Reynolds,Congestive Heart Failure,Cardiac Diet - 2g Sodium,Limited Ambulation,Diuresis Protocol,Fair,Standard,Telemetry
+Robert Williams,Male,1992-04-08,MRN-10239,108-A,2025-11-06 16:00,Dr. Sarah Ahmed,Appendicitis - Post Op Day 1,Clear Liquids,Bed Rest,Appendectomy,Stable,Standard,Surgical
+Patricia Garcia,Female,1949-02-25,MRN-10240,304-C,2025-11-03 09:45,Dr. Maria Garcia,Chronic Kidney Disease Stage 4,Renal Diet - Low Protein,Ambulatory,Dialysis Access Placement,Stable,Standard,Med-Surg
+James Johnson,Male,1980-06-14,MRN-10241,402-A,2025-11-07 19:30,Dr. Robert Klein,COPD Exacerbation,Regular Diet,Ambulatory with O2,Nebulizer Treatments,Fair,Standard,Telemetry
+Mary Wilson,Female,1943-08-19,MRN-10242,206-B,2025-11-05 13:00,Dr. Emily Watson,Cerebrovascular Accident,Dysphagia Diet - Pureed,Bed Rest,Speech Therapy Eval,Critical,Standard,Neuro ICU
+Christopher Davis,Male,1998-10-03,MRN-10243,110-C,2025-11-08 21:15,Dr. Sarah Ahmed,Traumatic Brain Injury,NPO,Bed Rest,ICP Monitoring,Critical,Standard,Neuro ICU
+Amanda Rodriguez,Female,1961-12-07,MRN-10244,303-A,2025-11-04 07:30,Dr. James Reynolds,Hypertensive Crisis,Low Sodium Diet,Bed Rest,IV Antihypertensives,Fair,Standard,Med-Surg
+Daniel Lee,Male,1974-03-28,MRN-10245,404-B,2025-11-06 10:45,Dr. Maria Garcia,Acute Pancreatitis,NPO,Bed Rest,NG Tube Placement,Fair,Standard,Med-Surg
+Elizabeth Brown,Female,1987-05-16,MRN-10246,112-A,2025-11-07 15:20,Dr. Robert Klein,Cesarean Section - Post Op Day 1,Regular Diet,Ambulatory,C-Section,Stable,Standard,Postpartum
+Thomas Taylor,Male,1956-11-21,MRN-10247,502-C,2025-11-03 20:00,Dr. Emily Watson,Lumbar Spinal Stenosis - Post Op,Regular Diet,Bed Rest,Lumbar Laminectomy,Stable,Standard,Orthopedics
+Jessica Moore,Female,1970-01-09,MRN-10248,305-B,2025-11-08 06:30,Dr. Sarah Ahmed,Sepsis - Urinary Source,Regular Diet,Bed Rest,IV Antibiotics,Critical,Standard,ICU
+Brian Anderson,Male,1978-07-04,MRN-10249,207-A,2025-11-05 12:00,Dr. James Reynolds,Alcohol Withdrawal,Regular Diet,Ambulatory with Assist,CIWA Protocol,Fair,Standard,Med-Surg
+Karen White,Female,1952-04-11,MRN-10250,405-C,2025-11-04 18:30,Dr. Maria Garcia,Atrial Fibrillation with RVR,Cardiac Diet,Limited Ambulation,Cardioversion,Fair,Standard,Telemetry
+Steven Harris,Male,1964-08-25,MRN-10251,306-A,2025-11-07 09:00,Dr. Robert Klein,Gastrointestinal Bleeding,NPO,Bed Rest,EGD,Critical,Standard,ICU
+Nancy Martin,Female,1981-02-17,MRN-10252,114-B,2025-11-06 23:45,Dr. Emily Watson,Acute Cholecystitis,Clear Liquids,Ambulatory,Cholecystectomy Planned,Fair,Standard,Surgical
+Mark Thompson,Male,1967-10-13,MRN-10253,208-C,2025-11-08 14:15,Dr. Sarah Ahmed,Liver Cirrhosis - Decompensated,Low Sodium - Fluid Restrict,Ambulatory,Paracentesis,Fair,Standard,Med-Surg
+Sandra Garcia,Female,1994-06-20,MRN-10254,116-A,2025-11-05 05:30,Dr. James Reynolds,Severe Preeclampsia,Regular Diet,Bed Rest,Magnesium Sulfate Protocol,Critical,Standard,L&D
+Andrew Jackson,Male,1959-09-05,MRN-10255,503-B,2025-11-03 16:45,Dr. Maria Garcia,Knee Replacement - Post Op Day 3,Regular Diet,Physical Therapy,Total Knee Arthroplasty,Stable,Standard,Orthopedics
+Michelle White,Female,1976-12-28,MRN-10256,307-C,2025-11-07 11:30,Dr. Robert Klein,Ulcerative Colitis Flare,Low Residue Diet,Ambulatory,Colonoscopy,Fair,Standard,Med-Surg
+Kevin Lee,Male,1953-03-02,MRN-10257,406-A,2025-11-04 22:00,Dr. Emily Watson,Acute Coronary Syndrome,Cardiac Diet - Low Fat,Bed Rest,Stress Test,Fair,Standard,Telemetry
+Laura Martinez,Female,1989-11-14,MRN-10258,118-B,2025-11-08 08:45,Dr. Sarah Ahmed,Ectopic Pregnancy,NPO,Bed Rest,Laparoscopic Surgery,Stable,Standard,Surgical
+George Wilson,Male,1946-07-07,MRN-10259,209-A,2025-11-05 19:15,Dr. James Reynolds,Dementia with Behavioral Issues,Mechanical Soft,Ambulatory with Assist,Behavioral Management,Stable,Standard,Geriatrics
+Rebecca Davis,Female,1973-05-23,MRN-10260,308-C,2025-11-06 13:00,Dr. Maria Garcia,DVT - Lower Extremity,Regular Diet,Bed Rest,Anticoagulation Protocol,Fair,Standard,Med-Surg
+Charles Rodriguez,Male,1962-01-31,MRN-10261,407-B,2025-11-03 10:30,Dr. Robert Klein,Acute Decompensated Heart Failure,Cardiac Diet - 1.5g Sodium,Bed Rest,Diuresis,Critical,Standard,CCU
+Diana Brown,Female,1996-08-26,MRN-10262,120-A,2025-11-07 20:00,Dr. Emily Watson,Pyelonephritis,Regular Diet,Ambulatory,IV Antibiotics,Fair,Standard,Med-Surg
+Paul Johnson,Male,1969-04-19,MRN-10263,210-C,2025-11-04 07:15,Dr. Sarah Ahmed,Acute Respiratory Failure,NPO,Bed Rest,Mechanical Ventilation,Critical,Airborne,ICU
+Angela Taylor,Female,1958-10-10,MRN-10264,504-A,2025-11-08 15:45,Dr. James Reynolds,Compression Fracture - Vertebral,Regular Diet,Limited Ambulation,Vertebroplasty,Fair,Standard,Orthopedics
+Timothy Moore,Male,1984-02-06,MRN-10265,309-B,2025-11-05 21:30,Dr. Maria Garcia,Acute Hepatitis,Low Fat Diet,Ambulatory,Liver Function Monitoring,Fair,Standard,Med-Surg
+Melissa Anderson,Female,1951-06-27,MRN-10266,408-C,2025-11-06 04:00,Dr. Robert Klein,Paroxysmal Atrial Fibrillation,Cardiac Diet,Ambulatory,Rate Control Management,Stable,Standard,Telemetry
+Donald White,Male,1977-09-18,MRN-10267,122-A,2025-11-03 12:45,Dr. Emily Watson,Perforated Bowel,NPO,Bed Rest,Exploratory Laparotomy,Critical,Standard,Surgical ICU
+Sharon Harris,Female,1965-12-03,MRN-10268,211-B,2025-11-07 17:00,Dr. Sarah Ahmed,Cellulitis - Right Leg,Regular Diet,Ambulatory,IV Antibiotics,Stable,Standard,Med-Surg
+Kenneth Martin,Male,1955-03-09,MRN-10269,310-C,2025-11-04 09:30,Dr. James Reynolds,Acute Kidney Injury,Renal Diet,Limited Ambulation,Hemodialysis,Fair,Standard,Med-Surg
+Deborah Thompson,Female,1972-07-15,MRN-10270,409-A,2025-11-08 11:15,Dr. Maria Garcia,Unstable Angina,Cardiac Diet - Low Cholesterol,Bed Rest,Coronary Angiography,Fair,Standard,CCU
+Jason Garcia,Male,1990-05-01,MRN-10271,124-B,2025-11-05 23:00,Dr. Robert Klein,Testicular Torsion - Post Op,Regular Diet,Bed Rest,Orchiopexy,Stable,Standard,Surgical
+Carol Jackson,Female,1944-11-24,MRN-10272,212-C,2025-11-06 06:30,Dr. Emily Watson,Aspiration Pneumonia,Dysphagia Diet - Nectar Thick,Bed Rest,Swallow Study,Fair,Droplet,Med-Surg
+Raymond Lee,Male,1968-02-12,MRN-10273,505-A,2025-11-03 18:00,Dr. Sarah Ahmed,Rotator Cuff Repair - Post Op Day 1,Regular Diet,Ambulatory,Arthroscopic Surgery,Stable,Standard,Orthopedics
+Cynthia Wilson,Female,1979-08-08,MRN-10274,311-B,2025-11-07 14:30,Dr. James Reynolds,Hyperthyroidism - Thyroid Storm,Regular Diet,Bed Rest,Beta Blocker Protocol,Critical,Standard,ICU
+Gregory Davis,Male,1960-04-30,MRN-10275,410-C,2025-11-04 21:45,Dr. Maria Garcia,ST Elevation MI,Cardiac Diet,Bed Rest,PCI with Stent Placement,Critical,Standard,CCU
+Kathleen Rodriguez,Female,1986-10-22,MRN-10276,126-A,2025-11-08 10:00,Dr. Robert Klein,Ovarian Cyst Rupture,Clear Liquids,Ambulatory,Observation,Stable,Standard,Surgical
+Eric Brown,Male,1950-01-05,MRN-10277,213-B,2025-11-05 15:30,Dr. Emily Watson,Acute Exacerbation Asthma,Regular Diet,Ambulatory with O2,Nebulizer Treatments,Fair,Standard,Med-Surg
+Donna Johnson,Female,1963-06-17,MRN-10278,312-C,2025-11-06 19:45,Dr. Sarah Ahmed,Small Bowel Obstruction,NPO,Bed Rest,NG Tube Decompression,Fair,Standard,Med-Surg
+Ronald Taylor,Male,1975-09-29,MRN-10279,411-A,2025-11-03 08:00,Dr. James Reynolds,Pulmonary Embolism,Regular Diet,Bed Rest,Anticoagulation,Critical,Standard,Telemetry
+Ruth Moore,Female,1948-12-11,MRN-10280,506-B,2025-11-07 22:15,Dr. Maria Garcia,Femur Fracture - Post Op Day 2,Mechanical Soft,Chair/Bedside,ORIF Femur,Stable,Standard,Orthopedics
+Gary Anderson,Male,1982-03-20,MRN-10281,128-C,2025-11-04 13:30,Dr. Robert Klein,Acute Diverticulitis,Clear Liquids,Ambulatory,IV Antibiotics,Fair,Standard,Med-Surg
+Frances White,Female,1956-07-06,MRN-10282,214-A,2025-11-08 07:00,Dr. Emily Watson,COPD - End Stage,Regular Diet,Limited Ambulation,Palliative Care Consult,Fair,Standard,Med-Surg
+Jeffrey Harris,Male,1973-11-02,MRN-10283,313-B,2025-11-05 11:45,Dr. Sarah Ahmed,Acute Pancreatitis - Necrotizing,NPO,Bed Rest,ERCP,Critical,Standard,ICU

@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* Clinical values, timestamps and identifiers are set in a monospaced
+       face so digits align in columns the way they do on a flowsheet. */
+    --font-mono:
+        ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, 'Cascadia Mono',
+        'Roboto Mono', Consolas, monospace;
+
+    /* Squared-off corners: chart forms, not marketing cards. */
+    --radius-sm: 0.125rem;
+    --radius-md: 0.1875rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.3125rem;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Surface of a chart panel header — the tinted strip above a form. */
+    --color-panel: var(--panel);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+}
+
+:root {
+    /* Desk gray under white chart paper. */
+    --background: hsl(202 22% 94%);
+    --foreground: hsl(203 32% 13%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(203 32% 13%);
+    --panel: hsl(202 30% 96%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(203 32% 13%);
+
+    /* Telemetry teal — the colour of monitors and O2 tubing, not SaaS blue. */
+    --primary: hsl(187 82% 25%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(200 22% 91%);
+    --secondary-foreground: hsl(203 32% 20%);
+
+    --muted: hsl(202 24% 95%);
+    --muted-foreground: hsl(203 13% 42%);
+
+    --accent: hsl(187 44% 93%);
+    --accent-foreground: hsl(187 82% 20%);
+
+    /* Signal colours carry clinical meaning and nothing else. */
+    --destructive: hsl(4 74% 43%);
+    --destructive-foreground: hsl(0 0% 100%);
+
+    --success: hsl(158 74% 25%);
+    --success-foreground: hsl(0 0% 100%);
+
+    --warning: hsl(28 88% 38%);
+    --warning-foreground: hsl(0 0% 100%);
+
+    --info: hsl(214 72% 40%);
+    --info-foreground: hsl(0 0% 100%);
+
+    --border: hsl(202 20% 84%);
+    --input: hsl(202 20% 78%);
+    --ring: hsl(187 70% 34%);
+
+    --chart-1: hsl(187 82% 30%);
+    --chart-2: hsl(214 72% 45%);
+    --chart-3: hsl(158 60% 32%);
+    --chart-4: hsl(28 85% 45%);
+    --chart-5: hsl(4 70% 50%);
+
+    --radius: 0.25rem;
+
+    /* The rail stays dark in both themes: it reads as workstation chrome
+       rather than as part of the paper. */
+    --sidebar-background: hsl(201 40% 11%);
+    --sidebar-foreground: hsl(200 18% 74%);
+    --sidebar-primary: hsl(174 62% 47%);
+    --sidebar-primary-foreground: hsl(201 40% 11%);
+    --sidebar-accent: hsl(201 34% 17%);
+    --sidebar-accent-foreground: hsl(0 0% 100%);
+    --sidebar-border: hsl(201 28% 19%);
+    --sidebar-ring: hsl(174 62% 47%);
+    --sidebar: hsl(201 40% 11%);
+}
+
+.dark {
+    --background: hsl(203 28% 8%);
+    --foreground: hsl(200 20% 92%);
+    --card: hsl(203 25% 12%);
+    --card-foreground: hsl(200 20% 92%);
+    --panel: hsl(203 25% 15%);
+    --popover: hsl(203 25% 12%);
+    --popover-foreground: hsl(200 20% 92%);
+
+    --primary: hsl(178 62% 42%);
+    --primary-foreground: hsl(203 28% 8%);
+
+    --secondary: hsl(203 20% 18%);
+    --secondary-foreground: hsl(200 20% 92%);
+
+    --muted: hsl(203 20% 16%);
+    --muted-foreground: hsl(202 12% 62%);
+
+    --accent: hsl(187 50% 18%);
+    --accent-foreground: hsl(178 62% 72%);
+
+    --destructive: hsl(4 72% 56%);
+    --destructive-foreground: hsl(0 0% 100%);
+
+    --success: hsl(158 60% 42%);
+    --success-foreground: hsl(203 28% 8%);
+
+    --warning: hsl(35 88% 52%);
+    --warning-foreground: hsl(203 28% 8%);
+
+    --info: hsl(211 78% 60%);
+    --info-foreground: hsl(203 28% 8%);
+
+    --border: hsl(203 18% 21%);
+    --input: hsl(203 18% 25%);
+    --ring: hsl(178 62% 42%);
+
+    --chart-1: hsl(178 62% 48%);
+    --chart-2: hsl(211 78% 62%);
+    --chart-3: hsl(158 55% 50%);
+    --chart-4: hsl(35 88% 58%);
+    --chart-5: hsl(4 72% 62%);
+
+    --sidebar-background: hsl(202 40% 8%);
+    --sidebar-foreground: hsl(200 16% 70%);
+    --sidebar-primary: hsl(174 62% 45%);
+    --sidebar-primary-foreground: hsl(202 40% 8%);
+    --sidebar-accent: hsl(202 30% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 100%);
+    --sidebar-border: hsl(202 26% 16%);
+    --sidebar-ring: hsl(174 62% 45%);
+    --sidebar: hsl(202 40% 8%);
+}
+
+/*
+  Field labels on a paper flowsheet: small, spaced, upper case. Used for every
+  data label in the app so a label never gets confused with a value.
+*/
+@utility chart-label {
+    font-size: 0.625rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+}
+
+/*
+  Every recorded value — vitals, volumes, MRNs, timestamps — so digits line up
+  down a column and a transposed 8 never reads as a 3.
+*/
+@utility clinical-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+/* Faint graph-paper ruling behind the chart, like the backing sheet. */
+@utility chart-paper {
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in srgb, var(--foreground) 3%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--foreground) 3%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 2rem 2rem;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* Charting is keyboard work; the focus ring must never be ambiguous. */
+    :focus-visible {
+        outline-offset: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,128 @@
+<script setup lang="ts">
+import { AlertTriangle } from 'lucide-vue-next';
+import { computed } from 'vue';
+import { ageInYears, chartDate, chartDateTime } from '@/lib/clinical';
+import {
+    acuityBarClass,
+    hasPrecautions,
+    isolationBadgeClass,
+    statusBadgeClass,
+} from '@/lib/status';
+
+type Patient = {
+    name: string;
+    gender: string;
+    birth_date: string;
+    mrn: string;
+    room: string;
+    unit: string;
+    admission_date: string;
+    attending_md: string;
+    status: string;
+    isolation: string;
+};
+
+const props = defineProps<{ patient: Patient }>();
+
+const age = computed(() => ageInYears(props.patient.birth_date));
+
+/** The identifiers a nurse reads back before every intervention. */
+const identifiers = computed(() => [
+    { label: 'MRN', value: props.patient.mrn, mono: true },
+    { label: 'DOB', value: chartDate(props.patient.birth_date), mono: true },
+    {
+        label: 'Age / Sex',
+        value: `${age.value} / ${props.patient.gender}`,
+        mono: true,
+    },
+    { label: 'Unit', value: props.patient.unit || '—', mono: false },
+    {
+        label: 'Attending',
+        value: props.patient.attending_md || '—',
+        mono: false,
+    },
+    {
+        label: 'Admitted',
+        value: chartDateTime(props.patient.admission_date),
+        mono: true,
+    },
+]);
+
+const showPrecautions = computed(() => hasPrecautions(props.patient.isolation));
+</script>
+
+<template>
+    <section
+        class="relative flex overflow-hidden rounded-lg border border-border bg-card"
+        aria-label="Patient identification"
+    >
+        <!-- Acuity edge, standing in for the coloured tab on a chart binder. -->
+        <div
+            class="w-1.5 shrink-0"
+            :class="acuityBarClass(patient.status)"
+            aria-hidden="true"
+        />
+
+        <div class="min-w-0 flex-1">
+            <div
+                class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3"
+            >
+                <div class="min-w-0">
+                    <p class="chart-label">Patient</p>
+                    <h1
+                        class="truncate text-xl leading-tight font-semibold tracking-tight"
+                    >
+                        {{ patient.name }}
+                    </h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span
+                        class="inline-flex items-baseline gap-1.5 rounded-sm bg-info/10 px-2 py-1 text-info ring-1 ring-info/25"
+                    >
+                        <span class="chart-label !text-info/80">Room</span>
+                        <span class="clinical-num text-sm font-semibold">{{
+                            patient.room
+                        }}</span>
+                    </span>
+                    <span
+                        v-if="patient.status"
+                        :class="statusBadgeClass(patient.status)"
+                    >
+                        {{ patient.status }}
+                    </span>
+                    <span :class="isolationBadgeClass(patient.isolation)">
+                        {{ patient.isolation || 'Standard' }}
+                    </span>
+                </div>
+            </div>
+
+            <dl
+                class="grid grid-cols-2 border-t border-border sm:grid-cols-3 xl:grid-cols-6"
+            >
+                <div
+                    v-for="field in identifiers"
+                    :key="field.label"
+                    class="min-w-0 border-r border-b border-border px-4 py-2 last:border-r-0"
+                >
+                    <dt class="chart-label">{{ field.label }}</dt>
+                    <dd
+                        class="truncate text-sm"
+                        :class="field.mono ? 'clinical-num' : ''"
+                    >
+                        {{ field.value }}
+                    </dd>
+                </div>
+            </dl>
+
+            <p
+                v-if="showPrecautions"
+                class="flex items-center gap-2 bg-warning/10 px-4 py-2 text-xs font-semibold text-warning"
+            >
+                <AlertTriangle class="size-4 shrink-0" />
+                {{ patient.isolation }} precautions in force — don required PPE
+                before entering the room.
+            </p>
+        </div>
+    </section>
+</template>
