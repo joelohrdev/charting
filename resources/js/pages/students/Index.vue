@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
-import { Eye, MoreHorizontal, Trash2 } from 'lucide-vue-next';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { Eye, LogIn, MoreHorizontal, Trash2 } from 'lucide-vue-next';
+import { computed } from 'vue';
 import ChartPanel from '@/components/ChartPanel.vue';
 import InviteStudentDialog from '@/components/InviteStudentDialog.vue';
 import PageHeader from '@/components/PageHeader.vue';
@@ -22,7 +23,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import impersonate from '@/routes/impersonate';
 import studentsRoutes from '@/routes/students';
+import type { Auth } from '@/types';
 
 defineOptions({
     layout: {
@@ -41,6 +44,17 @@ defineProps<{
         total: number;
     };
 }>();
+
+const page = usePage<{ auth: Auth }>();
+
+/** Switching users is a local development aid; hidden everywhere else. */
+const canImpersonate = computed(
+    () => page.props.auth?.abilities?.impersonate ?? false,
+);
+
+const signInAs = (student: Student) => {
+    router.post(impersonate.store(student.id).url);
+};
 
 const remove = (student: Student) => {
     if (confirm(`Remove ${student.name} from your roster?`)) {
@@ -111,6 +125,12 @@ const remove = (student: Student) => {
                                                 <Eye class="size-4" /> Open
                                                 record
                                             </Link>
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem
+                                            v-if="canImpersonate"
+                                            @select="signInAs(student)"
+                                        >
+                                            <LogIn class="size-4" /> Sign in as
                                         </DropdownMenuItem>
                                         <DropdownMenuItem
                                             variant="destructive"

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AcceptInvitationController;
 use App\Http\Controllers\AdlController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\IntakeController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PatientController;
@@ -21,6 +22,12 @@ Route::post('/invitation/{token}', [AcceptInvitationController::class, 'store'])
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    // Local-only: sign in as an instructor or student to test their view.
+    // Always registered so the generated route helpers exist for every build;
+    // the controller refuses outside local development.
+    Route::post('impersonate/{user}', [ImpersonationController::class, 'store'])->name('impersonate.store');
+    Route::delete('impersonate', [ImpersonationController::class, 'destroy'])->name('impersonate.destroy');
 
     Route::middleware('can:viewTeacherPages')->group(function () {
         Route::get('teachers', [TeacherController::class, 'index'])->name('teachers.index');

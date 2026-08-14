@@ -4,6 +4,7 @@ import { Menu } from 'lucide-vue-next';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import ImpersonationBanner from '@/components/ImpersonationBanner.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
     DropdownMenu,
@@ -62,6 +63,8 @@ const navLinkClass = (href: NavItem['href']): string =>
 
 <template>
     <header class="sticky top-0 z-40">
+        <ImpersonationBanner />
+
         <!-- Toolbar: the instrument chrome the chart hangs from. -->
         <div class="bg-sidebar text-sidebar-foreground">
             <div

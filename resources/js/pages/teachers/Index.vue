@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
+import { LogIn } from 'lucide-vue-next';
+import { computed } from 'vue';
 import ChartPanel from '@/components/ChartPanel.vue';
 import InviteTeacherDialog from '@/components/InviteTeacherDialog.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import TeacherNav from '@/components/TeacherNav.vue';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -15,7 +18,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import impersonate from '@/routes/impersonate';
 import teachersRoutes from '@/routes/teachers';
+import type { Auth } from '@/types';
 
 defineOptions({
     layout: {
@@ -40,6 +45,17 @@ defineProps<{
         total: number;
     };
 }>();
+
+const page = usePage<{ auth: Auth }>();
+
+/** Switching users is a local development aid; hidden everywhere else. */
+const canImpersonate = computed(
+    () => page.props.auth?.abilities?.impersonate ?? false,
+);
+
+const signInAs = (teacher: Teacher) => {
+    router.post(impersonate.store(teacher.id).url);
+};
 </script>
 
 <template>
@@ -66,6 +82,7 @@ defineProps<{
                             <TableHead>Name</TableHead>
                             <TableHead>Email</TableHead>
                             <TableHead class="text-right">Students</TableHead>
+                            <TableHead v-if="canImpersonate" class="w-32" />
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -91,10 +108,20 @@ defineProps<{
                             <TableCell class="text-right clinical-num">{{
                                 teacher.students_count
                             }}</TableCell>
+                            <TableCell v-if="canImpersonate" class="text-right">
+                                <Button
+                                    v-if="!teacher.is_admin"
+                                    variant="outline"
+                                    size="sm"
+                                    @click="signInAs(teacher)"
+                                >
+                                    <LogIn class="size-3.5" /> Sign in as
+                                </Button>
+                            </TableCell>
                         </TableRow>
                         <TableEmpty
                             v-if="teachers.data.length === 0"
-                            :colspan="3"
+                            :colspan="canImpersonate ? 4 : 3"
                         >
                             No instructors have an account yet.
                         </TableEmpty>

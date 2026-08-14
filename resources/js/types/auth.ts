@@ -18,11 +18,20 @@ export type Abilities = {
     viewTeacherPages: boolean;
     viewStudentPages: boolean;
     importPatients: boolean;
+    /** Signing in as another user — local development only. */
+    impersonate: boolean;
+};
+
+/** The administrator behind the session, when signed in as someone else. */
+export type Impersonator = {
+    id: number;
+    name: string;
 };
 
 export type Auth = {
     user: User;
     abilities: Abilities | null;
+    impersonator: Impersonator | null;
 };
 
 export type TwoFactorConfigContent = {

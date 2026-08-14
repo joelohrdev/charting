@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -36,6 +37,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $impersonator = $this->impersonator($request);
 
         return [
             ...parent::share($request),
@@ -46,9 +48,31 @@ class HandleInertiaRequests extends Middleware
                     'viewTeacherPages' => $user->can('viewTeacherPages'),
                     'viewStudentPages' => $user->can('viewStudentPages'),
                     'importPatients' => $user->can('importPatients'),
+                    // Switching users is a local development aid only.
+                    'impersonate' => $user->is_admin
+                        && $impersonator === null
+                        && app()->environment('local', 'testing'),
                 ] : null,
+                'impersonator' => $impersonator
+                    ? ['id' => $impersonator->id, 'name' => $impersonator->name]
+                    : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * The administrator behind the current session, when one is signed in as
+     * somebody else.
+     */
+    private function impersonator(Request $request): ?User
+    {
+        $impersonatorId = $request->session()->get('impersonator_id');
+
+        if ($impersonatorId === null) {
+            return null;
+        }
+
+        return User::find($impersonatorId);
     }
 }
