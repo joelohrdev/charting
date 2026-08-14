@@ -49,7 +49,7 @@ const capabilities = [
 <template>
     <Head title="Charting" />
 
-    <div class="flex min-h-svh flex-col bg-background chart-paper">
+    <div class="flex min-h-svh flex-col bg-background">
         <header class="bg-sidebar">
             <div
                 class="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-4"

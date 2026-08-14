@@ -11,7 +11,7 @@ defineProps<{
 
 <template>
     <div
-        class="flex min-h-svh flex-col items-center justify-center gap-4 bg-background chart-paper p-6"
+        class="flex min-h-svh flex-col items-center justify-center gap-4 bg-background p-6"
     >
         <div
             class="w-full max-w-sm overflow-hidden rounded-lg border border-border bg-card"
