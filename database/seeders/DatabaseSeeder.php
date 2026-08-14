@@ -1,23 +1,31 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class DatabaseSeeder extends Seeder
+/**
+ * Builds a complete, coherent chart: people, then their patients, then the
+ * entries charted against those patients. Order matters — each seeder reads
+ * what the one before it wrote.
+ *
+ * Every seeder skips work it has already done, so running this against a
+ * populated database will not duplicate records or reset passwords. For a
+ * clean slate use `php artisan migrate:fresh --seed`.
+ */
+final class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            UserSeeder::class,
+            PatientSeeder::class,
+            InvitationSeeder::class,
+            VitalSeeder::class,
+            IntakeSeeder::class,
+            AdlSeeder::class,
         ]);
     }
 }
