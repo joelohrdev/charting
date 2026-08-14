@@ -29,7 +29,6 @@ type Field = {
 
 type Group = {
     title: string;
-    accent: 'primary' | 'critical' | 'caution' | 'positive' | 'info';
     fields: Field[];
 };
 
@@ -37,7 +36,6 @@ type Group = {
 const groups: Group[] = [
     {
         title: 'Identification',
-        accent: 'info',
         fields: [
             {
                 name: 'name',
@@ -68,7 +66,6 @@ const groups: Group[] = [
     },
     {
         title: 'Location and admission',
-        accent: 'primary',
         fields: [
             {
                 name: 'unit',
@@ -99,7 +96,6 @@ const groups: Group[] = [
     },
     {
         title: 'Clinical picture',
-        accent: 'positive',
         fields: [
             {
                 name: 'diagnosis',
@@ -129,7 +125,6 @@ const groups: Group[] = [
     },
     {
         title: 'Indicators',
-        accent: 'caution',
         fields: [
             {
                 name: 'status',
@@ -162,17 +157,12 @@ const groups: Group[] = [
             v-bind="PatientController.store.form()"
             v-slot="{ errors, processing }"
         >
-            <ChartPanel
-                accent="primary"
-                eyebrow="Face sheet"
-                title="Patient details"
-            >
+            <ChartPanel eyebrow="Face sheet" title="Patient details">
                 <div class="space-y-7">
                     <FormSection
                         v-for="group in groups"
                         :key="group.title"
                         :title="group.title"
-                        :accent="group.accent"
                     >
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div

@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import { computed } from 'vue';
 import { cn } from '@/lib/utils';
-
-export type PanelAccent =
-    'none' | 'primary' | 'critical' | 'caution' | 'positive' | 'info';
 
 type Props = {
     title?: string;
     eyebrow?: string;
-    accent?: PanelAccent;
     /** Drop the body padding when the panel holds a full-bleed table. */
     flush?: boolean;
     class?: HTMLAttributes['class'];
@@ -17,21 +12,8 @@ type Props = {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-    accent: 'none',
     flush: false,
 });
-
-const accentClass = computed(
-    () =>
-        ({
-            none: '',
-            primary: 'bg-primary',
-            critical: 'bg-destructive',
-            caution: 'bg-warning',
-            positive: 'bg-success',
-            info: 'bg-info',
-        })[props.accent],
-);
 </script>
 
 <template>
@@ -43,8 +25,6 @@ const accentClass = computed(
             )
         "
     >
-        <div v-if="accent !== 'none'" class="h-[3px]" :class="accentClass" />
-
         <header
             v-if="title || eyebrow || $slots.actions || $slots.header"
             class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-panel px-4 py-2.5"

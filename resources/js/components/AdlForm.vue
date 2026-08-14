@@ -118,7 +118,6 @@ const removeAdl = (id: number | string) => {
 
 type Section = {
     title: string;
-    accent: 'primary' | 'critical' | 'caution' | 'positive' | 'info';
     fields: {
         key: keyof ReturnType<typeof blank>;
         label: string;
@@ -130,7 +129,6 @@ type Section = {
 const sections: Section[] = [
     {
         title: 'Hygiene',
-        accent: 'info',
         fields: [
             {
                 key: 'bathing',
@@ -190,7 +188,6 @@ const sections: Section[] = [
     },
     {
         title: 'Skin',
-        accent: 'positive',
         fields: [
             {
                 key: 'skin',
@@ -202,7 +199,6 @@ const sections: Section[] = [
     },
     {
         title: 'Activity and mobility',
-        accent: 'primary',
         fields: [
             {
                 key: 'activity',
@@ -238,7 +234,6 @@ const sections: Section[] = [
     },
     {
         title: 'Positioning',
-        accent: 'caution',
         fields: [
             {
                 key: 'level_of_repositioning_assistance',
@@ -286,7 +281,6 @@ const sections: Section[] = [
     },
     {
         title: 'Transport and DVT prophylaxis',
-        accent: 'critical',
         fields: [
             {
                 key: 'transport_method',
@@ -359,7 +353,6 @@ const notes = computed(() =>
     <div class="flex flex-col gap-4">
         <ChartPanel
             v-if="showForm"
-            accent="caution"
             eyebrow="New entry"
             title="Chart activities of daily living"
         >
@@ -368,7 +361,6 @@ const notes = computed(() =>
                     v-for="section in sections"
                     :key="section.title"
                     :title="section.title"
-                    :accent="section.accent"
                 >
                     <div
                         v-for="field in section.fields"
@@ -398,7 +390,7 @@ const notes = computed(() =>
                     </div>
                 </FormSection>
 
-                <FormSection title="Ambulation and observations" accent="info">
+                <FormSection title="Ambulation and observations">
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >

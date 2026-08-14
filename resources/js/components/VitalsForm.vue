@@ -314,12 +314,11 @@ const columns = computed<FlowsheetColumn[]>(() =>
     <div class="flex flex-col gap-4">
         <ChartPanel
             v-if="showForm"
-            accent="critical"
             eyebrow="New entry"
             title="Chart vital signs"
         >
             <form class="space-y-7" @submit.prevent="submit">
-                <FormSection title="Cardiorespiratory" accent="critical">
+                <FormSection title="Cardiorespiratory">
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >
@@ -440,7 +439,7 @@ const columns = computed<FlowsheetColumn[]>(() =>
                     </div>
                 </FormSection>
 
-                <FormSection title="Blood pressure" accent="info">
+                <FormSection title="Blood pressure">
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >
@@ -522,7 +521,7 @@ const columns = computed<FlowsheetColumn[]>(() =>
                     </div>
                 </FormSection>
 
-                <FormSection title="Pain assessment" accent="caution">
+                <FormSection title="Pain assessment">
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >
@@ -609,7 +608,7 @@ const columns = computed<FlowsheetColumn[]>(() =>
                     </div>
                 </FormSection>
 
-                <FormSection title="Other measurements" accent="positive">
+                <FormSection title="Other measurements">
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >

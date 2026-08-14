@@ -156,25 +156,21 @@ const subjectLine = (entry: ActivityEntry): string | null => {
             <DataTile
                 label="Patients charted on"
                 :value="totals.patients"
-                accent="info"
                 caption="Distinct records"
             />
             <DataTile
                 label="Vital signs"
                 :value="totals.vitals"
-                accent="critical"
                 caption="Sets charted, including voided"
             />
             <DataTile
                 label="Intake / output"
                 :value="totals.intakes"
-                accent="positive"
                 caption="Entries charted"
             />
             <DataTile
                 label="ADLs"
                 :value="totals.adls"
-                accent="caution"
                 caption="Entries charted"
             />
         </div>
