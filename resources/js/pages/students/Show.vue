@@ -191,7 +191,7 @@ const subjectLine = (entry: ActivityEntry): string | null => {
             <div v-else>
                 <section v-for="group in days" :key="group.day">
                     <h3
-                        class="sticky top-24 border-y border-border bg-panel px-4 py-1.5 chart-label"
+                        class="border-y border-border bg-panel px-4 py-1.5 chart-label"
                     >
                         {{ group.heading }}
                     </h3>
