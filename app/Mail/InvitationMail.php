@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Mail;
 
+use App\Enums\Role;
 use App\Models\Invitation;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -16,6 +17,9 @@ use Illuminate\Support\Facades\URL;
 final class InvitationMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
+
+    /** Matches the app's palette; see resources/views/vendor/mail/html/themes. */
+    public $theme = 'charting';
 
     public function __construct(
         public Invitation $invitation,
@@ -31,13 +35,18 @@ final class InvitationMail extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(
-            view: 'emails.invitation',
+            markdown: 'emails.invitation',
             with: [
                 'acceptUrl' => URL::route('invitation.accept', [
                     'token' => $this->invitation->token,
                 ]),
                 'invitedBy' => $this->invitation->invitedBy->name,
                 'expiresAt' => $this->invitation->expires_at,
+                'email' => $this->invitation->email,
+                'roleLabel' => $this->invitation->role === Role::TEACHER
+                    ? 'Instructor'
+                    : 'Student nurse',
+                'appName' => config('app.name'),
             ],
         );
     }
