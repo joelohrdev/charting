@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\ActivityLog;
+use App\Models\Adl;
 use App\Models\Patient;
 use App\Models\User;
 use App\Models\Vital;
@@ -199,5 +200,66 @@ test('students belonging to another instructor are not flagged', function () {
 
     $this->actingAs($teacher)->get(route('dashboard'))->assertInertia(
         fn ($page) => $page->has('quiet', 0)
+    );
+});
+
+test('the patients column counts patients charted on, not patients created', function () {
+    $teacher = User::factory()->teacher()->create();
+    $student = User::factory()->forTeacher($teacher)->create();
+
+    // Patients belong to the instructor; a student never creates one, so the
+    // ownership relation would report zero however much they charted.
+    $first = Patient::factory()->create(['user_id' => $teacher->id]);
+    $second = Patient::factory()->create(['user_id' => $teacher->id]);
+
+    withoutLogging(function () use ($first, $second, $student) {
+        Vital::factory()->count(3)->create([
+            'patient_id' => $first->id,
+            'user_id' => $student->id,
+        ]);
+        Vital::factory()->create([
+            'patient_id' => $second->id,
+            'user_id' => $student->id,
+        ]);
+    });
+
+    $this->actingAs($teacher)->get(route('dashboard'))->assertInertia(
+        fn ($page) => $page
+            ->where('students.0.patients_count', 2)
+            ->where('students.0.vitals_count', 4)
+    );
+});
+
+test('patients charted on are counted per student, not shared', function () {
+    $teacher = User::factory()->teacher()->create();
+    $one = User::factory()->forTeacher($teacher)->create(['name' => 'One']);
+    $two = User::factory()->forTeacher($teacher)->create(['name' => 'Two']);
+    $patient = Patient::factory()->create(['user_id' => $teacher->id]);
+
+    withoutLogging(function () use ($patient, $one, $two) {
+        Vital::factory()->count(2)->create([
+            'patient_id' => $patient->id,
+            'user_id' => $one->id,
+        ]);
+        Adl::factory()->create([
+            'patient_id' => $patient->id,
+            'user_id' => $two->id,
+        ]);
+    });
+
+    $this->actingAs($teacher)->get(route('dashboard'))->assertInertia(
+        fn ($page) => $page
+            ->where('students.0.patients_count', 1)
+            ->where('students.1.patients_count', 1)
+    );
+});
+
+test('a student who charted nothing shows no patients', function () {
+    $teacher = User::factory()->teacher()->create();
+    User::factory()->forTeacher($teacher)->create();
+    Patient::factory()->create(['user_id' => $teacher->id]);
+
+    $this->actingAs($teacher)->get(route('dashboard'))->assertInertia(
+        fn ($page) => $page->where('students.0.patients_count', 0)
     );
 });

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Adl;
+use App\Models\Intake;
 use App\Models\Patient;
 use App\Models\User;
+use App\Models\Vital;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Inertia\Inertia;
@@ -152,19 +155,22 @@ final class DashboardController extends Controller
      */
     private function teacherStudentMetrics(User $teacher, \DateTimeInterface $since): array
     {
-        return $teacher->students()
+        $students = $teacher->students()
             ->withCount([
-                'patients' => fn ($q) => $q->where('created_at', '>=', $since),
                 'vitals' => fn ($q) => $q->where('created_at', '>=', $since),
                 'intakes' => fn ($q) => $q->where('created_at', '>=', $since),
                 'adls' => fn ($q) => $q->where('created_at', '>=', $since),
             ])
-            ->get()
+            ->get();
+
+        $patientsCharted = $this->patientsChartedOn($students->pluck('id')->all(), $since);
+
+        return $students
             ->map(fn (User $student) => [
                 'id' => $student->id,
                 'name' => $student->name,
                 'email' => $student->email,
-                'patients_count' => $student->patients_count,
+                'patients_count' => $patientsCharted[$student->id] ?? 0,
                 'vitals_count' => $student->vitals_count,
                 'intakes_count' => $student->intakes_count,
                 'adls_count' => $student->adls_count,
@@ -173,5 +179,37 @@ final class DashboardController extends Controller
             ->sortByDesc('total_entries')
             ->values()
             ->all();
+    }
+
+    /**
+     * How many distinct patients each student charted on in the window.
+     *
+     * Counting `$student->patients` would be wrong here: that relation is
+     * records the user *created*, and only instructors admit patients, so it
+     * is always zero for a student.
+     *
+     * @param  list<int>  $studentIds
+     * @return array<int, int>
+     */
+    private function patientsChartedOn(array $studentIds, \DateTimeInterface $since): array
+    {
+        if ($studentIds === []) {
+            return [];
+        }
+
+        $seen = [];
+
+        foreach ([Vital::class, Intake::class, Adl::class] as $model) {
+            $model::query()
+                ->whereIn('user_id', $studentIds)
+                ->where('created_at', '>=', $since)
+                ->distinct()
+                ->get(['user_id', 'patient_id'])
+                ->each(function ($entry) use (&$seen): void {
+                    $seen[$entry->user_id][$entry->patient_id] = true;
+                });
+        }
+
+        return array_map(count(...), $seen);
     }
 }
