@@ -122,11 +122,18 @@ const valueFor = (column: FlowsheetColumn, row: FlowsheetRow): FlowsheetValue =>
                         <th
                             scope="colgroup"
                             :colspan="columns.length + 1"
-                            class="bg-accent/50 px-3 py-1 text-left"
+                            class="bg-accent/50 p-0 text-left"
                         >
-                            <span class="chart-label !text-accent-foreground">{{
-                                entry.label
-                            }}</span>
+                            <!--
+                                The band spans every column, so the cell cannot
+                                be sticky itself — its label is instead, and
+                                stays pinned to the left edge while the chart
+                                scrolls sideways.
+                            -->
+                            <span
+                                class="sticky left-0 inline-block px-3 py-1 chart-label !text-accent-foreground"
+                                >{{ entry.label }}</span
+                            >
                         </th>
                     </tr>
                     <tr
