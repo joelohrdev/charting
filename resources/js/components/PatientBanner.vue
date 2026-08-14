@@ -8,6 +8,7 @@ import {
     isolationBadgeClass,
     statusBadgeClass,
 } from '@/lib/status';
+import { cn } from '@/lib/utils';
 
 type Patient = {
     name: string;
@@ -76,22 +77,34 @@ const showPrecautions = computed(() => hasPrecautions(props.patient.isolation));
                     </h1>
                 </div>
 
+                <!-- All three chips share one height so they sit on a common line. -->
                 <div class="flex flex-wrap items-center gap-2">
                     <span
-                        class="inline-flex items-baseline gap-1.5 rounded-sm bg-info/10 px-2 py-1 text-info ring-1 ring-info/25"
+                        class="inline-flex h-7 items-center rounded-sm bg-info/10 px-2 text-info ring-1 ring-info/25"
                     >
-                        <span class="chart-label !text-info/80">Room</span>
-                        <span class="clinical-num text-sm font-semibold">{{
-                            patient.room
-                        }}</span>
+                        <span class="flex items-baseline gap-1.5">
+                            <span class="chart-label !text-info/80">Room</span>
+                            <span class="clinical-num text-sm font-semibold">{{
+                                patient.room
+                            }}</span>
+                        </span>
                     </span>
                     <span
                         v-if="patient.status"
-                        :class="statusBadgeClass(patient.status)"
+                        :class="
+                            cn(statusBadgeClass(patient.status), 'h-7 px-2')
+                        "
                     >
                         {{ patient.status }}
                     </span>
-                    <span :class="isolationBadgeClass(patient.isolation)">
+                    <span
+                        :class="
+                            cn(
+                                isolationBadgeClass(patient.isolation),
+                                'h-7 px-2',
+                            )
+                        "
+                    >
                         {{ patient.isolation || 'Standard' }}
                     </span>
                 </div>
