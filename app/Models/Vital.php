@@ -12,8 +12,10 @@ use App\Enums\PainDescriptors;
 use App\Enums\PainScale;
 use App\Enums\PatientPosition;
 use App\Enums\Temp;
+use App\Observers\VitalObserver;
 use Carbon\CarbonImmutable;
 use Database\Factories\VitalFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -46,6 +48,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read CarbonImmutable $created_at
  * @property-read CarbonImmutable $updated_at
  */
+#[ObservedBy(VitalObserver::class)]
 final class Vital extends Model
 {
     /** @use HasFactory<VitalFactory> */

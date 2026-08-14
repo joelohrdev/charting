@@ -23,6 +23,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { chartDateTime, sinceLabel } from '@/lib/clinical';
 import impersonate from '@/routes/impersonate';
 import studentsRoutes from '@/routes/students';
 import type { Auth } from '@/types';
@@ -33,7 +34,12 @@ defineOptions({
     },
 });
 
-type Student = { id: number; name: string; email: string };
+type Student = {
+    id: number;
+    name: string;
+    email: string;
+    last_login_at: string | null;
+};
 
 defineProps<{
     students: {
@@ -88,6 +94,7 @@ const remove = (student: Student) => {
                         <TableRow>
                             <TableHead>Name</TableHead>
                             <TableHead>Email</TableHead>
+                            <TableHead>Last signed in</TableHead>
                             <TableHead class="w-12"></TableHead>
                         </TableRow>
                     </TableHeader>
@@ -102,6 +109,25 @@ const remove = (student: Student) => {
                             <TableCell class="text-muted-foreground">{{
                                 student.email
                             }}</TableCell>
+                            <TableCell>
+                                <template v-if="student.last_login_at">
+                                    <div class="text-sm">
+                                        {{ sinceLabel(student.last_login_at) }}
+                                    </div>
+                                    <div
+                                        class="clinical-num text-xs text-muted-foreground"
+                                    >
+                                        {{
+                                            chartDateTime(student.last_login_at)
+                                        }}
+                                    </div>
+                                </template>
+                                <span
+                                    v-else
+                                    class="text-sm text-muted-foreground"
+                                    >Never</span
+                                >
+                            </TableCell>
                             <TableCell class="text-right">
                                 <DropdownMenu>
                                     <DropdownMenuTrigger as-child>
@@ -144,7 +170,7 @@ const remove = (student: Student) => {
                         </TableRow>
                         <TableEmpty
                             v-if="students.data.length === 0"
-                            :colspan="3"
+                            :colspan="4"
                         >
                             No students on your roster yet. Send an invitation
                             to add one.

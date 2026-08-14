@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\ActivityLog;
 use Illuminate\Database\Seeder;
 
 /**
@@ -19,13 +20,19 @@ final class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([
-            UserSeeder::class,
-            PatientSeeder::class,
-            InvitationSeeder::class,
-            VitalSeeder::class,
-            IntakeSeeder::class,
-            AdlSeeder::class,
-        ]);
+        // Entries are written with back-dated timestamps, so the observers are
+        // muted and ActivityLogSeeder derives the feed from them afterwards.
+        ActivityLog::withoutRecording(function (): void {
+            $this->call([
+                UserSeeder::class,
+                PatientSeeder::class,
+                InvitationSeeder::class,
+                VitalSeeder::class,
+                IntakeSeeder::class,
+                AdlSeeder::class,
+            ]);
+        });
+
+        $this->call(ActivityLogSeeder::class);
     }
 }

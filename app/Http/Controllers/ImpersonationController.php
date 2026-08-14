@@ -68,6 +68,10 @@ final class ImpersonationController extends Controller
             return redirect()->route('login');
         }
 
+        // Returning is not a genuine sign-in; keep it out of the activity feed
+        // and off the administrator's last-login stamp.
+        $request->session()->put('impersonation_ending', true);
+
         Auth::login($impersonator);
         $request->session()->regenerate();
 

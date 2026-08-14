@@ -43,6 +43,37 @@ export const chartLongDate = (date: Date): string =>
         year: 'numeric',
     });
 
+/**
+ * How long ago something happened, in the terms a handover uses — "14 minutes
+ * ago", "3 days ago" — rather than an exact duration.
+ */
+export const sinceLabel = (iso: string | Date): string => {
+    const date = iso instanceof Date ? iso : new Date(iso);
+    const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+
+    if (seconds < 60) {
+        return 'Just now';
+    }
+
+    const units: Array<[label: string, seconds: number]> = [
+        ['year', 31_536_000],
+        ['month', 2_592_000],
+        ['day', 86_400],
+        ['hour', 3_600],
+        ['minute', 60],
+    ];
+
+    for (const [label, unitSeconds] of units) {
+        const value = Math.floor(seconds / unitSeconds);
+
+        if (value >= 1) {
+            return `${value} ${label}${value === 1 ? '' : 's'} ago`;
+        }
+    }
+
+    return 'Just now';
+};
+
 export const ageInYears = (birthDate: string): number => {
     const birth = new Date(birthDate);
 

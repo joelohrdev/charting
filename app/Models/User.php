@@ -96,6 +96,14 @@ class User extends Authenticatable
         return $this->hasMany(Adl::class);
     }
 
+    /**
+     * @return HasMany<ActivityLog, $this>
+     */
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
     public function initials(): string
     {
         return Str::of($this->name)
@@ -112,6 +120,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
             'role' => Role::class,

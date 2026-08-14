@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\Activity;
+use App\Enums\ActivityAction;
 use App\Enums\AmbulationResponse;
 use App\Enums\AntiEmbolismDevice;
 use App\Enums\AntiEmbolismStatus;
@@ -47,6 +48,7 @@ use App\Enums\UnableToEatDrink;
 use App\Enums\UrineCharacteristics;
 use App\Http\Requests\PatientImportRequest;
 use App\Http\Requests\PatientStoreRequest;
+use App\Models\ActivityLog;
 use App\Models\Patient;
 use App\Services\PatientCsvImporter;
 use Illuminate\Database\Eloquent\Builder;
@@ -96,6 +98,13 @@ final class PatientController extends Controller
         $result = $importer->import(
             $request->file('file')->getRealPath(),
             $request->user(),
+        );
+
+        ActivityLog::record(
+            $request->user(),
+            ActivityAction::IMPORTED_PATIENTS,
+            null,
+            ['imported' => $result['imported'], 'skipped' => count($result['errors'])],
         );
 
         $message = "Imported {$result['imported']} patient(s).";
