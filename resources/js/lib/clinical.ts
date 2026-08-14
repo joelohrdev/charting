@@ -74,6 +74,28 @@ export const sinceLabel = (iso: string | Date): string => {
     return 'Just now';
 };
 
+/**
+ * A duration in the form a handover uses — `6h 20m`, `2d 4h` — for saying how
+ * far past due something is.
+ */
+export const durationLabel = (minutes: number): string => {
+    // Callers may hand over a fractional value; a duration is never shown to
+    // more precision than a whole minute.
+    const whole = Math.max(Math.floor(minutes), 0);
+
+    if (whole < 60) {
+        return `${whole}m`;
+    }
+
+    const hours = Math.floor(whole / 60);
+
+    if (hours < 24) {
+        return `${hours}h ${whole % 60}m`;
+    }
+
+    return `${Math.floor(hours / 24)}d ${hours % 24}h`;
+};
+
 export const ageInYears = (birthDate: string): number => {
     const birth = new Date(birthDate);
 

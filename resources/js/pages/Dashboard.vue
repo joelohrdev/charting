@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ChartPanel from '@/components/ChartPanel.vue';
 import DataTile from '@/components/DataTile.vue';
@@ -13,7 +13,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { chartDateTime, durationLabel, sinceLabel } from '@/lib/clinical';
 import { dashboard } from '@/routes';
+import patientsRoutes from '@/routes/patients';
 import studentsRoutes from '@/routes/students';
 
 type StudentRow = {
@@ -27,14 +29,50 @@ type StudentRow = {
     total_entries: number;
 };
 
+type OverdueRow = {
+    id: number;
+    name: string;
+    mrn: string;
+    room: string;
+    unit: string;
+    status: string;
+    last_vitals_at: string | null;
+    due_since: string;
+    minutes_overdue: number;
+};
+
+type QuietStudentRow = {
+    id: number;
+    name: string;
+    email: string;
+    last_login_at: string | null;
+    last_charted_at: string | null;
+    never_charted: boolean;
+    never_signed_in: boolean;
+};
+
 type Props = {
     role: 'admin' | 'teacher' | 'student';
     days: number;
     students?: StudentRow[];
     metrics?: Record<string, number>;
+    overdue?: OverdueRow[];
+    quiet?: QuietStudentRow[];
+    thresholds?: { observationHours: number; quietHours: number };
 };
 
 const props = defineProps<Props>();
+
+const overdue = computed<OverdueRow[]>(() => props.overdue ?? []);
+const quiet = computed<QuietStudentRow[]>(() => props.quiet ?? []);
+
+const neverSignedIn = computed(
+    () => quiet.value.filter((student) => student.never_signed_in).length,
+);
+
+const openPatient = (id: number) => {
+    router.visit(patientsRoutes.show(id).url);
+};
 
 defineOptions({
     layout: {
@@ -71,25 +109,21 @@ const studentMetrics = computed(() => [
     {
         label: 'Patients on service',
         value: props.metrics?.patients ?? 0,
-        accent: 'info' as const,
         caption: 'Records you opened',
     },
     {
         label: 'Vital signs',
         value: props.metrics?.vitals ?? 0,
-        accent: 'critical' as const,
         caption: 'Sets charted',
     },
     {
         label: 'Intake / output',
         value: props.metrics?.intakes ?? 0,
-        accent: 'positive' as const,
         caption: 'Entries charted',
     },
     {
         label: 'ADLs',
         value: props.metrics?.adls ?? 0,
-        accent: 'caution' as const,
         caption: 'Entries charted',
     },
 ]);
@@ -117,29 +151,200 @@ const studentMetrics = computed(() => [
         </PageHeader>
 
         <template v-if="props.role === 'teacher'">
+            <!--
+                The exception lists come first: the dashboard's job is to say
+                what needs attention, not to recount what already exists.
+            -->
+            <div
+                class="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
+            >
+                <ChartPanel
+                    eyebrow="Observations"
+                    :title="`Overdue past ${thresholds?.observationHours ?? 4} hours`"
+                    flush
+                >
+                    <template #actions>
+                        <span class="clinical-num text-sm font-semibold">{{
+                            overdue.length
+                        }}</span>
+                    </template>
+
+                    <p
+                        v-if="overdue.length === 0"
+                        class="px-4 py-8 text-center text-sm text-muted-foreground"
+                    >
+                        Every patient has been observed within the last
+                        {{ thresholds?.observationHours ?? 4 }} hours.
+                    </p>
+
+                    <Table v-else>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Room</TableHead>
+                                <TableHead>Patient</TableHead>
+                                <TableHead>Last observed</TableHead>
+                                <TableHead class="text-right"
+                                    >Overdue by</TableHead
+                                >
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow
+                                v-for="patient in overdue"
+                                :key="patient.id"
+                                class="cursor-pointer"
+                                @click="openPatient(patient.id)"
+                            >
+                                <TableCell>
+                                    <span
+                                        class="clinical-num text-sm font-semibold"
+                                        >{{ patient.room }}</span
+                                    >
+                                    <div class="chart-label">
+                                        {{ patient.unit }}
+                                    </div>
+                                </TableCell>
+                                <TableCell>
+                                    <div class="font-medium">
+                                        {{ patient.name }}
+                                    </div>
+                                    <div
+                                        class="clinical-num text-xs text-muted-foreground"
+                                    >
+                                        {{ patient.mrn }}
+                                    </div>
+                                </TableCell>
+                                <TableCell>
+                                    <span
+                                        v-if="patient.last_vitals_at"
+                                        class="clinical-num text-sm"
+                                        >{{
+                                            chartDateTime(
+                                                patient.last_vitals_at,
+                                            )
+                                        }}</span
+                                    >
+                                    <span
+                                        v-else
+                                        class="text-xs font-semibold text-destructive uppercase"
+                                        >Never charted</span
+                                    >
+                                </TableCell>
+                                <TableCell class="text-right">
+                                    <span
+                                        class="clinical-num text-sm font-semibold"
+                                        :class="
+                                            patient.minutes_overdue > 480
+                                                ? 'text-destructive'
+                                                : 'text-warning'
+                                        "
+                                        >{{
+                                            durationLabel(
+                                                patient.minutes_overdue,
+                                            )
+                                        }}</span
+                                    >
+                                </TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </ChartPanel>
+
+                <ChartPanel
+                    eyebrow="Supervision"
+                    :title="`Not charting for ${thresholds?.quietHours ?? 48} hours`"
+                    flush
+                >
+                    <template #actions>
+                        <span class="clinical-num text-sm font-semibold">{{
+                            quiet.length
+                        }}</span>
+                    </template>
+
+                    <p
+                        v-if="quiet.length === 0"
+                        class="px-4 py-8 text-center text-sm text-muted-foreground"
+                    >
+                        Every student has charted recently.
+                    </p>
+
+                    <ol v-else class="divide-y divide-border">
+                        <li
+                            v-for="student in quiet"
+                            :key="student.id"
+                            class="flex items-center justify-between gap-3 px-4 py-2.5"
+                        >
+                            <div class="min-w-0">
+                                <Link
+                                    :href="studentsRoutes.show(student.id).url"
+                                    class="text-sm font-medium hover:text-primary hover:underline"
+                                >
+                                    {{ student.name }}
+                                </Link>
+                                <div class="text-xs text-muted-foreground">
+                                    <template v-if="student.never_signed_in"
+                                        >Has never signed in</template
+                                    >
+                                    <template v-else
+                                        >Last signed in
+                                        {{
+                                            sinceLabel(student.last_login_at!)
+                                        }}</template
+                                    >
+                                </div>
+                            </div>
+
+                            <span
+                                v-if="student.never_charted"
+                                class="shrink-0 rounded-sm bg-destructive/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-destructive uppercase"
+                                >Nothing charted</span
+                            >
+                            <span
+                                v-else
+                                class="shrink-0 text-right text-xs text-muted-foreground"
+                            >
+                                <span class="chart-label">Last charted</span>
+                                <span class="block clinical-num">{{
+                                    sinceLabel(student.last_charted_at!)
+                                }}</span>
+                            </span>
+                        </li>
+                    </ol>
+
+                    <p
+                        v-if="neverSignedIn > 0"
+                        class="border-t border-border bg-warning/10 px-4 py-2 text-xs font-semibold text-warning"
+                    >
+                        {{ neverSignedIn }}
+                        {{
+                            neverSignedIn === 1
+                                ? 'student has'
+                                : 'students have'
+                        }}
+                        never signed in.
+                    </p>
+                </ChartPanel>
+            </div>
+
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <DataTile
                     label="Students assigned"
                     :value="students.length"
-                    accent="info"
                     caption="On your roster"
                 />
                 <DataTile
                     label="Documenting"
                     :value="documentingCount"
-                    accent="positive"
                     :caption="`${students.length - documentingCount} with nothing charted`"
                 />
                 <DataTile
                     label="Entries charted"
                     :value="totalEntries"
-                    accent="primary"
                     caption="Vitals, I&O and ADLs"
                 />
                 <DataTile
                     label="Average per student"
                     :value="averagePerDocumenting"
-                    accent="caution"
                     caption="Among those documenting"
                 />
             </div>
@@ -230,7 +435,6 @@ const studentMetrics = computed(() => [
                     :key="metric.label"
                     :label="metric.label"
                     :value="metric.value"
-                    :accent="metric.accent"
                     :caption="metric.caption"
                 />
             </div>
@@ -267,13 +471,11 @@ const studentMetrics = computed(() => [
                 <DataTile
                     label="Instructors"
                     :value="props.metrics?.teachers ?? 0"
-                    accent="primary"
                     caption="With an active account"
                 />
                 <DataTile
                     label="Students"
                     :value="props.metrics?.students ?? 0"
-                    accent="info"
                     caption="With an active account"
                 />
             </div>
