@@ -229,6 +229,23 @@
     letter-spacing: -0.02em;
 }
 
+/* A dash of --sweep-length (in pathLength units of 100) travels the whole
+   trace and off the end. Head and tail share a leading edge, so the tail
+   always trails the head. */
+@utility ecg-sweep {
+    stroke-dasharray: calc(var(--sweep-length) * 1px) 200px;
+    animation: ecg-sweep 2s linear infinite;
+}
+
+@keyframes ecg-sweep {
+    from {
+        stroke-dashoffset: calc(var(--sweep-length) * 1px);
+    }
+    to {
+        stroke-dashoffset: calc(var(--sweep-length) * 1px - 150px);
+    }
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

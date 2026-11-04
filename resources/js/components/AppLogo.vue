@@ -8,6 +8,9 @@ withDefaults(
     }>(),
     { showWordmark: true },
 );
+
+const rhythmStrip =
+    'M0 12h8l1.8-1.2 1.4 1.2 1.9-9.4 2.4 12.9 1.9-5.4 1.6 1.9H27q2.2 0 3.2-3 1 3 3.2 3h18.6';
 </script>
 
 <template>
@@ -29,8 +32,22 @@ withDefaults(
             stroke-linejoin="round"
             aria-hidden="true"
         >
+            <path class="motion-safe:opacity-15" :d="rhythmStrip" />
+            <!--
+                The sweep: a bright head with a fading tail, redrawing the
+                trace the way a bedside monitor does.
+            -->
             <path
-                d="M0 12h8l1.8-1.2 1.4 1.2 1.9-9.4 2.4 12.9 1.9-5.4 1.6 1.9H27q2.2 0 3.2-3 1 3 3.2 3h18.6"
+                class="hidden ecg-sweep opacity-60 motion-safe:block"
+                style="--sweep-length: 45"
+                pathLength="100"
+                :d="rhythmStrip"
+            />
+            <path
+                class="hidden ecg-sweep drop-shadow-[0_0_3px_currentColor] motion-safe:block"
+                style="--sweep-length: 10"
+                pathLength="100"
+                :d="rhythmStrip"
             />
         </svg>
     </span>
