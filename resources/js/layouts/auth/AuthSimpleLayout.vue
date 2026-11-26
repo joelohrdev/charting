@@ -36,10 +36,5 @@ defineProps<{
                 <slot />
             </div>
         </div>
-
-        <p class="max-w-sm text-center text-xs text-muted-foreground">
-            Everything charted here carries your name. Sign in with your own
-            credentials.
-        </p>
     </div>
 </template>
