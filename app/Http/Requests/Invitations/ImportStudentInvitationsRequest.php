@@ -46,7 +46,8 @@ final class ImportStudentInvitationsRequest extends FormRequest
                     }
 
                     $invalidIds = $studentIds->reject(
-                        fn (string $studentId): bool => preg_match('/^[A-Za-z0-9._-]+$/', $studentId) === 1,
+                        fn (string $studentId): bool => mb_strlen($studentId) <= 64
+                            && preg_match('/^[A-Za-z0-9._-]+$/', $studentId) === 1,
                     );
 
                     if ($invalidIds->isNotEmpty()) {

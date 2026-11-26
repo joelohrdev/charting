@@ -56,6 +56,24 @@ describe('Student invitations', function () {
             ->post(route('students.invitations.store'), ['studentId' => 'abc!def'])
             ->assertSessionHasErrors('studentId');
     });
+
+    test('student id cannot smuggle in extra addresses or address syntax', function (string $studentId) {
+        Mail::fake();
+        $teacher = User::factory()->teacher()->create();
+
+        $this->actingAs($teacher)
+            ->post(route('students.invitations.store'), ['studentId' => $studentId])
+            ->assertSessionHasErrors('studentId');
+
+        expect(Invitation::count())->toBe(0);
+        Mail::assertNothingQueued();
+    })->with([
+        'comma' => 'a,b',
+        'space' => 'a b',
+        'quote' => '"a"',
+        'angle bracket' => 'a<b>',
+        'newline' => "a\nb",
+    ]);
 });
 
 describe('Student invitation import', function () {

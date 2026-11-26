@@ -14,7 +14,7 @@ final class TeacherController extends Controller
 {
     public function index(Request $request): Response
     {
-        $sortBy = $request->string('sort_by', 'name')->toString();
+        $sortBy = $this->sortColumn($request, ['name', 'email', 'students_count'], 'name');
         $sortDirection = $request->string('sort_direction', 'asc')->toString() === 'desc' ? 'desc' : 'asc';
 
         $teachers = User::query()
@@ -33,7 +33,7 @@ final class TeacherController extends Controller
 
     public function invites(Request $request): Response
     {
-        $sortBy = $request->string('sort_by', 'created_at')->toString();
+        $sortBy = $this->sortColumn($request, ['email', 'role', 'created_at'], 'created_at');
         $sortDirection = $request->string('sort_direction', 'desc')->toString() === 'asc' ? 'asc' : 'desc';
 
         $invitations = Invitation::query()

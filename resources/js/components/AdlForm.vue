@@ -10,6 +10,7 @@ import FormSection from '@/components/FormSection.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useCanVoidEntry } from '@/composables/useCanVoidEntry';
 import { chartDateShort, chartTime } from '@/lib/clinical';
 import adlsRoutes from '@/routes/adls';
 import patientsRoutes from '@/routes/patients';
@@ -91,6 +92,15 @@ const blank = () => ({
 });
 
 const form = useForm(blank());
+
+const canVoidEntry = useCanVoidEntry();
+
+/** The void control shows only on entries the signed-in user may void. */
+const canVoid = (id: number | string): boolean => {
+    const entry = props.adls.find((adl) => adl.id === Number(id));
+
+    return entry !== undefined && canVoidEntry(entry.user.id);
+};
 
 const closeForm = () => {
     showForm.value = false;
@@ -453,7 +463,7 @@ const notes = computed(() =>
             >
                 <template #column-action="{ column }">
                     <button
-                        v-if="!column.voided"
+                        v-if="!column.voided && canVoid(column.id)"
                         type="button"
                         class="rounded-sm p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                         @click="removeAdl(column.id)"

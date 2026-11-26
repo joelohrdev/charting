@@ -18,6 +18,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { useCanVoidEntry } from '@/composables/useCanVoidEntry';
 import {
     formatBloodPressure,
     formatTemperature,
@@ -122,6 +123,15 @@ const blankForm = (): VitalForm => ({
 });
 
 const form = useForm<VitalForm>(blankForm());
+
+const canVoidEntry = useCanVoidEntry();
+
+/** The void control shows only on entries the signed-in user may void. */
+const canVoid = (id: number | string): boolean => {
+    const entry = props.vitals.find((vital) => vital.id === Number(id));
+
+    return entry !== undefined && canVoidEntry(entry.user.id);
+};
 
 const closeForm = () => {
     showForm.value = false;
@@ -663,7 +673,7 @@ const columns = computed<FlowsheetColumn[]>(() =>
             >
                 <template #column-action="{ column }">
                     <button
-                        v-if="!column.voided"
+                        v-if="!column.voided && canVoid(column.id)"
                         type="button"
                         class="rounded-sm p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                         @click="removeVital(column.id)"

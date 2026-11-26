@@ -27,6 +27,7 @@ final class VitalController extends Controller
     public function destroy(Request $request, Vital $vital): RedirectResponse
     {
         $this->authorizePatientAccess($request, $vital->patient);
+        $this->authorizeVoiding($request, $vital);
 
         $vital->update(['deleted_by' => $request->user()->id]);
         $vital->delete();
@@ -39,11 +40,23 @@ final class VitalController extends Controller
         $trashed = Vital::onlyTrashed()->findOrFail($vital);
 
         $this->authorizePatientAccess($request, $trashed->patient);
+        $this->authorizeVoiding($request, $trashed);
 
         $trashed->restore();
         $trashed->update(['deleted_by' => null]);
 
         return back()->with('toast', ['type' => 'success', 'message' => 'Vital restored']);
+    }
+
+    /**
+     * Students may void or restore only the entries they charted themselves;
+     * the instructor and administrators may void any entry on the patient.
+     */
+    private function authorizeVoiding(Request $request, Vital $vital): void
+    {
+        $user = $request->user();
+
+        abort_if($user->isStudent() && $vital->user_id !== $user->id, 403);
     }
 
     private function authorizePatientAccess(Request $request, Patient $patient): void

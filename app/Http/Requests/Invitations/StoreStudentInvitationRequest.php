@@ -25,7 +25,8 @@ final class StoreStudentInvitationRequest extends FormRequest
             'studentId' => [
                 'required',
                 'string',
-                'not_regex:/[!@#$%^&*()]/',
+                'max:64',
+                'regex:/^[A-Za-z0-9._-]+$/',
                 function (string $attribute, mixed $value, Closure $fail): void {
                     $email = $value.'@student.techcampus.org';
 

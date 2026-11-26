@@ -11,6 +11,7 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useCanVoidEntry } from '@/composables/useCanVoidEntry';
 import intakesRoutes from '@/routes/intakes';
 import patientsRoutes from '@/routes/patients';
 
@@ -95,6 +96,15 @@ const blank = (): IntakeFormShape => ({
 });
 
 const form = useForm<IntakeFormShape>(blank());
+
+const canVoidEntry = useCanVoidEntry();
+
+/** The void control shows only on entries the signed-in user may void. */
+const canVoid = (id: number | string): boolean => {
+    const entry = props.intakes.find((intake) => intake.id === Number(id));
+
+    return entry !== undefined && canVoidEntry(entry.user.id);
+};
 
 const closeForm = () => {
     showForm.value = false;
@@ -480,7 +490,7 @@ const columns = computed<FlowsheetColumn[]>(() =>
             >
                 <template #column-action="{ column }">
                     <button
-                        v-if="!column.voided"
+                        v-if="!column.voided && canVoid(column.id)"
                         type="button"
                         class="rounded-sm p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                         @click="removeIntake(column.id)"

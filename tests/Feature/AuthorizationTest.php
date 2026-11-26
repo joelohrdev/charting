@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Inertia\Testing\AssertableInertia;
 
 describe('Teacher index authorization', function () {
     test('admin can access teachers index', function () {
@@ -91,5 +92,32 @@ describe('Dashboard authorization', function () {
         $this->actingAs(User::factory()->student()->create())
             ->get(route('dashboard'))
             ->assertOk();
+    });
+});
+
+describe('List sorting', function () {
+    test('students cannot be ordered by a column the list does not offer', function () {
+        $teacher = User::factory()->teacher()->create();
+        User::factory()->count(2)->forTeacher($teacher)->create();
+
+        $this->actingAs($teacher)
+            ->get(route('students.index', ['sort_by' => 'password']))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('sort.by', 'name'));
+    });
+
+    test('students can be ordered by a column the list offers', function () {
+        $teacher = User::factory()->teacher()->create();
+
+        $this->actingAs($teacher)
+            ->get(route('students.index', ['sort_by' => 'email']))
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('sort.by', 'email'));
+    });
+
+    test('teachers cannot be ordered by a column the list does not offer', function () {
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('teachers.index', ['sort_by' => 'remember_token']))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('sort.by', 'name'));
     });
 });

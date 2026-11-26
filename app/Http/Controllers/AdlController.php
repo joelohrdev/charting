@@ -27,6 +27,7 @@ final class AdlController extends Controller
     public function destroy(Request $request, Adl $adl): RedirectResponse
     {
         $this->authorizePatientAccess($request, $adl->patient);
+        $this->authorizeVoiding($request, $adl);
 
         $adl->update(['deleted_by' => $request->user()->id]);
         $adl->delete();
@@ -39,11 +40,23 @@ final class AdlController extends Controller
         $trashed = Adl::onlyTrashed()->findOrFail($adl);
 
         $this->authorizePatientAccess($request, $trashed->patient);
+        $this->authorizeVoiding($request, $trashed);
 
         $trashed->restore();
         $trashed->update(['deleted_by' => null]);
 
         return back()->with('toast', ['type' => 'success', 'message' => 'ADL record restored']);
+    }
+
+    /**
+     * Students may void or restore only the entries they charted themselves;
+     * the instructor and administrators may void any entry on the patient.
+     */
+    private function authorizeVoiding(Request $request, Adl $adl): void
+    {
+        $user = $request->user();
+
+        abort_if($user->isStudent() && $adl->user_id !== $user->id, 403);
     }
 
     private function authorizePatientAccess(Request $request, Patient $patient): void

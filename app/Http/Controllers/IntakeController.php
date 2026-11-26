@@ -27,6 +27,7 @@ final class IntakeController extends Controller
     public function destroy(Request $request, Intake $intake): RedirectResponse
     {
         $this->authorizePatientAccess($request, $intake->patient);
+        $this->authorizeVoiding($request, $intake);
 
         $intake->update(['deleted_by' => $request->user()->id]);
         $intake->delete();
@@ -39,11 +40,23 @@ final class IntakeController extends Controller
         $trashed = Intake::onlyTrashed()->findOrFail($intake);
 
         $this->authorizePatientAccess($request, $trashed->patient);
+        $this->authorizeVoiding($request, $trashed);
 
         $trashed->restore();
         $trashed->update(['deleted_by' => null]);
 
         return back()->with('toast', ['type' => 'success', 'message' => 'Intake record restored']);
+    }
+
+    /**
+     * Students may void or restore only the entries they charted themselves;
+     * the instructor and administrators may void any entry on the patient.
+     */
+    private function authorizeVoiding(Request $request, Intake $intake): void
+    {
+        $user = $request->user();
+
+        abort_if($user->isStudent() && $intake->user_id !== $user->id, 403);
     }
 
     private function authorizePatientAccess(Request $request, Patient $patient): void

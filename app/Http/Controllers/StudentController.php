@@ -16,7 +16,7 @@ final class StudentController extends Controller
 {
     public function index(Request $request): Response
     {
-        $sortBy = $request->string('sort_by', 'name')->toString();
+        $sortBy = $this->sortColumn($request, ['name', 'email', 'last_login_at'], 'name');
         $sortDirection = $request->string('sort_direction', 'asc')->toString() === 'desc' ? 'desc' : 'asc';
 
         $students = $request->user()->students()
@@ -33,7 +33,7 @@ final class StudentController extends Controller
 
     public function deleted(Request $request): Response
     {
-        $sortBy = $request->string('sort_by', 'name')->toString();
+        $sortBy = $this->sortColumn($request, ['name', 'email', 'deleted_at'], 'name');
         $sortDirection = $request->string('sort_direction', 'asc')->toString() === 'desc' ? 'desc' : 'asc';
 
         $students = $request->user()->students()
