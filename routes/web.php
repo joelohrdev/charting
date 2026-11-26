@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AcceptInvitationController;
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AdlController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImpersonationController;
@@ -36,6 +37,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::middleware('can:viewStudentPages')->group(function () {
+        Route::get('activity', [ActivityController::class, 'index'])->name('activity.index');
         Route::get('students', [StudentController::class, 'index'])->name('students.index');
         Route::get('students/invites', [InvitationController::class, 'index'])->name('students.invites');
         Route::get('students/deleted', [StudentController::class, 'deleted'])->name('students.deleted');

@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/vue3';
 import {
+    Activity,
     ClipboardList,
     GraduationCap,
     LayoutGrid,
@@ -8,6 +9,7 @@ import {
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { dashboard } from '@/routes';
+import activity from '@/routes/activity';
 import patients from '@/routes/patients';
 import students from '@/routes/students';
 import teachers from '@/routes/teachers';
@@ -47,6 +49,11 @@ export function useNavigation(): {
                 title: 'Students',
                 href: students.index(),
                 icon: GraduationCap,
+            });
+            roster.push({
+                title: 'Activity',
+                href: activity.index(),
+                icon: Activity,
             });
         }
 
