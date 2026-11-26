@@ -9,11 +9,13 @@ use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
-use function Laravel\Prompts\confirm;
-use function Laravel\Prompts\password;
-use function Laravel\Prompts\text;
-
+/**
+ * Creates an administrator with a generated password, printed once so it can
+ * be used to sign in. The password meets the production password rules:
+ * twenty characters mixing upper and lower case letters, numbers and symbols.
+ */
 final class CreateAdminUser extends Command
 {
     /**
@@ -21,99 +23,56 @@ final class CreateAdminUser extends Command
      *
      * @var string
      */
-    protected $signature = 'app:create-admin-user';
+    protected $signature = 'app:create-admin-user
+                            {email : The administrator\'s email address, used to sign in}
+                            {--name=Administrator : The name shown in the app}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Create a new admin user for the application';
+    protected $description = 'Create an admin user with a generated password';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        $this->info('Creating a new admin user...');
-        $this->newLine();
+        $validator = Validator::make(
+            ['email' => $this->argument('email'), 'name' => $this->option('name')],
+            [
+                'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+                'name' => ['required', 'string', 'max:255'],
+            ],
+        );
 
-        // Collect user information
-        $name = text(
-            label: 'What is the admin\'s name?',
-            required: true,
-            validate: fn (string $value) => match (true) {
-                mb_strlen($value) < 2 => 'Name must be at least 2 characters.',
-                mb_strlen($value) > 255 => 'Name must not exceed 255 characters.',
-                default => null
+        if ($validator->fails()) {
+            foreach ($validator->errors()->all() as $error) {
+                $this->error($error);
             }
-        );
 
-        $email = text(
-            label: 'What is the admin\'s email?',
-            required: true,
-            validate: function (string $value) {
-                $validator = Validator::make(
-                    ['email' => $value],
-                    ['email' => ['required', 'email', 'max:255', 'unique:users,email']]
-                );
-
-                if ($validator->fails()) {
-                    return $validator->errors()->first('email');
-                }
-
-                return null;
-            }
-        );
-
-        $password = password(
-            label: 'Set a password',
-            required: true,
-            validate: fn (string $value) => match (true) {
-                mb_strlen($value) < 8 => 'Password must be at least 8 characters.',
-                default => null
-            }
-        );
-
-        $passwordConfirmation = password(
-            label: 'Confirm password',
-            required: true
-        );
-
-        if ($password !== $passwordConfirmation) {
-            $this->error('Passwords do not match.');
-
-            return Command::FAILURE;
+            return self::FAILURE;
         }
 
-        $this->newLine();
+        $password = Str::password(20);
 
-        // Confirm creation
-        $confirmed = confirm(
-            label: 'Create admin user with this information?',
-            default: true
-        );
-
-        if (! $confirmed) {
-            $this->warn('Admin user creation cancelled.');
-
-            return Command::FAILURE;
-        }
-
-        // Create the admin user
         $user = User::create([
-            'name' => $name,
-            'email' => $email,
+            'name' => $this->option('name'),
+            'email' => $this->argument('email'),
             'password' => Hash::make($password),
             'is_admin' => true,
             'role' => Role::TEACHER,
             'email_verified_at' => now(),
         ]);
 
+        $this->info('Admin user created. Sign in with:');
         $this->newLine();
-        $this->info('Admin user created successfully!');
-        $this->info("Email: {$user->email}");
+        $this->line("  Email:    {$user->email}");
+        $this->line("  Password: {$password}");
+        $this->newLine();
+        $this->warn('This password is not shown again. Change it under Settings → Security after signing in.');
 
-        return Command::SUCCESS;
+        return self::SUCCESS;
     }
 }
