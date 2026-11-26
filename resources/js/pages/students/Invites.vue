@@ -2,6 +2,7 @@
 import { Head, router } from '@inertiajs/vue3';
 import { Mail, MoreHorizontal, Trash2 } from 'lucide-vue-next';
 import ChartPanel from '@/components/ChartPanel.vue';
+import ImportStudentsDialog from '@/components/ImportStudentsDialog.vue';
 import InviteStudentDialog from '@/components/InviteStudentDialog.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
@@ -76,7 +77,10 @@ const remove = (invitation: Invitation) => {
             description="Students you supervise and the invitations you have sent."
         >
             <template #actions>
-                <InviteStudentDialog />
+                <div class="flex items-center gap-2">
+                    <ImportStudentsDialog />
+                    <InviteStudentDialog />
+                </div>
             </template>
         </PageHeader>
 

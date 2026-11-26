@@ -40,6 +40,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('students/invites', [InvitationController::class, 'index'])->name('students.invites');
         Route::get('students/deleted', [StudentController::class, 'deleted'])->name('students.deleted');
         Route::post('students/invitations', [InvitationController::class, 'storeStudent'])->name('students.invitations.store');
+        Route::post('students/invitations/import', [InvitationController::class, 'importStudents'])->name('students.invitations.import');
     });
 
     Route::get('students/{student}', [StudentController::class, 'show'])->name('students.show');

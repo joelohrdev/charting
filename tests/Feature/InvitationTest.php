@@ -58,6 +58,70 @@ describe('Student invitations', function () {
     });
 });
 
+describe('Student invitation import', function () {
+    test('teacher can invite a list of student ids', function () {
+        Mail::fake();
+        $teacher = User::factory()->teacher()->create();
+
+        $this->actingAs($teacher)
+            ->post(route('students.invitations.import'), [
+                'studentIds' => "1000001\n1000002, 1000003; 1000003\n1000004@student.techcampus.org\n",
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('toast.message', 'Sent 4 invitations.');
+
+        $invitations = Invitation::where('teacher_id', $teacher->id)->orderBy('email')->get();
+
+        expect($invitations->pluck('email')->all())->toBe([
+            '1000001@student.techcampus.org',
+            '1000002@student.techcampus.org',
+            '1000003@student.techcampus.org',
+            '1000004@student.techcampus.org',
+        ])->and($invitations->every(fn (Invitation $invitation) => $invitation->role === Role::STUDENT))->toBeTrue();
+
+        Mail::assertQueued(InvitationMail::class, 4);
+    });
+
+    test('registered and already invited students are skipped', function () {
+        Mail::fake();
+        $teacher = User::factory()->teacher()->create();
+        User::factory()->forTeacher($teacher)->create(['email' => '2000001@student.techcampus.org']);
+        Invitation::factory()->forTeacher($teacher)->create(['email' => '2000002@student.techcampus.org']);
+
+        $this->actingAs($teacher)
+            ->post(route('students.invitations.import'), ['studentIds' => "2000001\n2000002\n2000003"])
+            ->assertSessionHas('toast.message', 'Sent 1 invitation. Skipped, already registered or invited: 2000001, 2000002');
+
+        expect(Invitation::where('email', '2000003@student.techcampus.org')->exists())->toBeTrue()
+            ->and(Invitation::where('email', '2000002@student.techcampus.org')->count())->toBe(1);
+
+        Mail::assertQueued(InvitationMail::class, 1);
+    });
+
+    test('a list with an invalid id sends nothing', function () {
+        Mail::fake();
+        $teacher = User::factory()->teacher()->create();
+
+        $this->actingAs($teacher)
+            ->post(route('students.invitations.import'), ['studentIds' => "3000001\nabc!def"])
+            ->assertSessionHasErrors(['studentIds' => 'These are not valid student IDs: abc!def.']);
+
+        expect(Invitation::count())->toBe(0);
+        Mail::assertNothingQueued();
+    });
+
+    test('student cannot import student invitations', function () {
+        $teacher = User::factory()->teacher()->create();
+        $student = User::factory()->forTeacher($teacher)->create();
+
+        $this->actingAs($student)
+            ->post(route('students.invitations.import'), ['studentIds' => '4000001'])
+            ->assertForbidden();
+
+        expect(Invitation::count())->toBe(0);
+    });
+});
+
 describe('Teacher invitations', function () {
     test('admin can invite a teacher', function () {
         Mail::fake();
