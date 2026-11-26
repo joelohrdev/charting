@@ -225,15 +225,6 @@ const navLinkClass = (href: NavItem['href']): string =>
                     v-if="props.breadcrumbs.length > 0"
                     :breadcrumbs="props.breadcrumbs"
                 />
-                <span v-else />
-
-                <span
-                    class="hidden shrink-0 items-center gap-2 sm:flex"
-                    aria-label="Documentation session"
-                >
-                    <span class="size-1.5 rounded-full bg-success" />
-                    <span class="chart-label">Charting as {{ user.name }}</span>
-                </span>
             </div>
         </div>
     </header>
