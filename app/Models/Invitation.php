@@ -6,7 +6,9 @@ namespace App\Models;
 
 use App\Enums\Role;
 use Database\Factories\InvitationFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
@@ -14,7 +16,7 @@ use Illuminate\Support\Str;
 final class Invitation extends Model
 {
     /** @use HasFactory<InvitationFactory> */
-    use HasFactory;
+    use HasFactory, MassPrunable;
 
     /** @var array<int, string> */
     protected $fillable = [
@@ -39,6 +41,17 @@ final class Invitation extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    /**
+     * Invitations that expired without being accepted. Pruning them frees the
+     * student ID to be invited again; accepted invitations are kept.
+     *
+     * @return Builder<self>
+     */
+    public function prunable(): Builder
+    {
+        return self::whereNull('accepted_at')->where('expires_at', '<', now());
+    }
 
     public static function generateToken(): string
     {
