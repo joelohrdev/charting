@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\Role;
 use App\Models\Invitation;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -37,6 +38,7 @@ final class TeacherController extends Controller
         $sortDirection = $request->string('sort_direction', 'desc')->toString() === 'asc' ? 'asc' : 'desc';
 
         $invitations = Invitation::query()
+            ->where('role', Role::TEACHER)
             ->whereNull('accepted_at')
             ->select(['id', 'email', 'role', 'created_at'])
             ->orderBy($sortBy, $sortDirection)
