@@ -1,0 +1,21 @@
+name,gender,birth_date,mrn,room,admission_date,attending_md,diagnosis,diet_order,activity_level,procedure,status,isolation,unit
+Margaret Ellison,Female,1948-03-14,MRN100231,001-A,2026-11-20,Dr. Patel,Community-acquired pneumonia,Regular,Limited,Chest X-ray,Fair,Droplet,Med-Surg
+Robert Hayes,Male,1956-07-02,MRN100232,002-B,2026-11-21,Dr. Nguyen,Congestive heart failure exacerbation,Low Sodium,Bedrest,Echocardiogram,Stable,None,Med-Surg
+Linda Carver,Female,1962-11-27,MRN100233,003-C,2026-11-22,Dr. Okafor,Type 2 diabetes with hyperglycemia,Diabetic,Ambulatory,Insulin titration,Stable,None,Med-Surg
+James Whitaker,Male,1971-01-09,MRN100234,004-A,2026-11-23,Dr. Brennan,Acute appendicitis,NPO,Bedrest,Laparoscopic appendectomy,Fair,None,Med-Surg
+Dorothy Lane,Female,1939-05-30,MRN100235,005-D,2026-11-19,Dr. Patel,Right hip fracture,Regular,Bedrest,Hip ORIF,Fair,None,Med-Surg
+Michael Torres,Male,1984-09-18,MRN100236,006-B,2026-11-24,Dr. Shah,Diabetic ketoacidosis,NPO,Bedrest,Insulin drip,Critical,None,ICU
+Patricia Moore,Female,1952-12-05,MRN100237,007-A,2026-11-22,Dr. Nguyen,COPD exacerbation,Regular,Limited,Nebulizer therapy,Fair,Droplet,Med-Surg
+William Grant,Male,1945-04-21,MRN100238,008-C,2026-11-25,Dr. Shah,Sepsis secondary to UTI,Clear Liquid,Bedrest,Blood cultures,Critical,Contact,ICU
+Emily Sanders,Female,2015-06-11,MRN100239,009-B,2026-11-25,Dr. Kim,Asthma exacerbation,Regular,Ambulatory,Nebulizer therapy,Stable,None,Pediatrics
+Daniel Brooks,Male,1990-02-14,MRN100240,010-A,2026-11-26,Dr. Brennan,Small bowel obstruction,NPO,Limited,NG tube placement,Fair,None,Med-Surg
+Susan Reed,Female,1967-08-08,MRN100241,011-D,2026-11-21,Dr. Okafor,Cellulitis of left leg,Regular,Limited,IV antibiotics,Stable,Contact,Med-Surg
+Charles Bennett,Male,1950-10-03,MRN100242,012-B,2026-11-24,Dr. Shah,Acute ischemic stroke,NPO,Bedrest,CT head,Critical,None,ICU
+Olivia Martinez,Female,2019-03-22,MRN100243,013-C,2026-11-26,Dr. Kim,Bronchiolitis,Regular,Ambulatory,Nasal suctioning,Stable,Droplet,Pediatrics
+Thomas Wright,Male,1959-12-17,MRN100244,014-A,2026-11-23,Dr. Nguyen,Atrial fibrillation with RVR,Cardiac,Limited,Cardioversion,Fair,None,Med-Surg
+Karen Phillips,Female,1975-07-29,MRN100245,015-B,2026-11-26,Dr. Reyes,Kidney stones,Regular,Ambulatory,Renal ultrasound,Stable,None,ER
+Steven Collins,Male,1981-05-06,MRN100246,016-D,2026-11-27,Dr. Reyes,Chest pain rule out MI,NPO,Bedrest,Cardiac catheterization,Fair,None,ER
+Nancy Howard,Female,1943-09-12,MRN100247,017-A,2026-11-20,Dr. Patel,C. difficile colitis,Clear Liquid,Limited,Stool culture,Fair,Contact,Med-Surg
+George Simmons,Male,1964-01-25,MRN100248,018-C,2026-11-22,Dr. Okafor,Pulmonary tuberculosis,Regular,Limited,Sputum AFB smear,Stable,Airborne,Med-Surg
+Ashley Foster,Female,1996-11-02,MRN100249,019-B,2026-11-27,Dr. Brennan,Acute cholecystitis,NPO,Limited,Laparoscopic cholecystectomy,Fair,None,Med-Surg
+Kevin Ramirez,Male,1987-04-15,MRN100250,020-A,2026-11-25,Dr. Reyes,Motor vehicle collision with rib fractures,Regular,Bedrest,CT chest,Stable,None,ER
