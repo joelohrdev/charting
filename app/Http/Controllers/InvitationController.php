@@ -129,6 +129,8 @@ final class InvitationController extends Controller
     {
         Gate::authorize('resendInvitation', $invitation);
 
+        $invitation->update(['expires_at' => now()->addDays(7)]);
+
         Mail::to($invitation->email)->send(new InvitationMail($invitation));
 
         return back()->with('toast', ['type' => 'success', 'message' => 'Invitation sent successfully']);

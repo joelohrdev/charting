@@ -185,6 +185,21 @@ describe('Invitation management', function () {
         Mail::assertQueued(InvitationMail::class);
     });
 
+    test('resending an expired invitation extends its expiry so the link works again', function () {
+        Mail::fake();
+        $teacher = User::factory()->teacher()->create();
+        $invitation = Invitation::factory()->forTeacher($teacher)->expired()->create();
+
+        $this->actingAs($teacher)
+            ->post(route('invitations.resend', $invitation))
+            ->assertRedirect();
+
+        expect($invitation->fresh()->isExpired())->toBeFalse();
+
+        $this->get(route('invitation.accept', $invitation->token))
+            ->assertInertia(fn ($page) => $page->where('invitation.is_expired', false));
+    });
+
     test('teacher cannot resend another teachers invitation', function () {
         $teacher1 = User::factory()->teacher()->create();
         $teacher2 = User::factory()->teacher()->create();
