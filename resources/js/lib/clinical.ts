@@ -108,6 +108,14 @@ export const ageInYears = (birthDate: string): number => {
 export const formatTemperature = (raw: number | null): string =>
     raw !== null ? (raw / 10).toFixed(1) : '—';
 
+/** Height is stored in whole inches and charted as feet and inches, e.g. 5'6". */
+export const formatHeight = (inches: number | null): string =>
+    inches !== null ? `${Math.floor(inches / 12)}'${inches % 12}"` : '—';
+
+/** Weight is stored in kilograms to one decimal place. */
+export const formatWeight = (kilograms: number | null): string =>
+    kilograms !== null ? Number(kilograms).toFixed(1) : '—';
+
 export const formatBloodPressure = (
     systolic: number | null,
     diastolic: number | null,

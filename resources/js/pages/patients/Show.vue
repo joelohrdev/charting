@@ -81,6 +81,8 @@ type Vital = {
     oxygen_device: string | null;
     o2: number | null;
     glucose: number | null;
+    height_inches: number | null;
+    weight_kg: number | null;
 };
 
 const props = defineProps<{
@@ -129,6 +131,23 @@ const tabs: ChartTab[] = [
     { id: 'adl', label: 'ADLs' },
 ];
 
+/** Latest non-voided value of a measure, so a voided entry never shows. */
+const latestCharted = <K extends 'height_inches' | 'weight_kg'>(
+    key: K,
+): number | null =>
+    [...props.vitals]
+        .filter((vital) => vital.deleted_at === null && vital[key] !== null)
+        .sort(
+            (a, b) =>
+                new Date(b.created_at).getTime() -
+                new Date(a.created_at).getTime(),
+        )[0]?.[key] ?? null;
+
+const measurements = computed(() => ({
+    heightInches: latestCharted('height_inches'),
+    weightKg: latestCharted('weight_kg'),
+}));
+
 /** Standing orders — the context every entry below is charted against. */
 const orders = computed(() => [
     { label: 'Working diagnosis', value: props.patient.diagnosis },
@@ -149,7 +168,7 @@ const orders = computed(() => [
             <ArrowLeft class="size-3.5" /> Back to census
         </Link>
 
-        <PatientBanner :patient="patient" />
+        <PatientBanner :patient="patient" :measurements="measurements" />
 
         <dl
             class="grid overflow-hidden rounded-lg border border-border bg-card sm:grid-cols-2 xl:grid-cols-4"

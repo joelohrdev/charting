@@ -45,6 +45,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Oxygen|null $oxygen_device
  * @property-read int|null $o2
  * @property-read int|null $glucose
+ * @property-read int|null $height_inches
+ * @property-read float|null $weight_kg
  * @property-read CarbonImmutable $created_at
  * @property-read CarbonImmutable $updated_at
  */
@@ -110,6 +112,8 @@ final class Vital extends Model
             'oxygen_device' => Oxygen::class,
             'o2' => 'integer',
             'glucose' => 'integer',
+            'height_inches' => 'integer',
+            'weight_kg' => 'float',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

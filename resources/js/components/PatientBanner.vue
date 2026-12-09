@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { AlertTriangle } from 'lucide-vue-next';
 import { computed } from 'vue';
-import { ageInYears, chartDate, chartDateTime } from '@/lib/clinical';
+import {
+    ageInYears,
+    chartDate,
+    chartDateTime,
+    formatHeight,
+    formatWeight,
+} from '@/lib/clinical';
 import {
     acuityBarClass,
     hasPrecautions,
@@ -23,7 +29,11 @@ type Patient = {
     isolation: string;
 };
 
-const props = defineProps<{ patient: Patient }>();
+const props = defineProps<{
+    patient: Patient;
+    /** The most recently charted height and weight, from vital signs. */
+    measurements?: { heightInches: number | null; weightKg: number | null };
+}>();
 
 const age = computed(() => ageInYears(props.patient.birth_date));
 
@@ -45,6 +55,19 @@ const identifiers = computed(() => [
     {
         label: 'Admitted',
         value: chartDateTime(props.patient.admission_date),
+        mono: true,
+    },
+    {
+        label: 'Height',
+        value: formatHeight(props.measurements?.heightInches ?? null),
+        mono: true,
+    },
+    {
+        label: 'Weight',
+        value:
+            props.measurements?.weightKg != null
+                ? `${formatWeight(props.measurements.weightKg)} kg`
+                : '—',
         mono: true,
     },
 ]);
@@ -111,7 +134,7 @@ const showPrecautions = computed(() => hasPrecautions(props.patient.isolation));
             </div>
 
             <dl
-                class="grid grid-cols-2 border-t border-border sm:grid-cols-3 xl:grid-cols-6"
+                class="grid grid-cols-2 border-t border-border sm:grid-cols-4 xl:grid-cols-8"
             >
                 <div
                     v-for="field in identifiers"

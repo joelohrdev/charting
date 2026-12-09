@@ -21,7 +21,9 @@ import {
 import { useCanVoidEntry } from '@/composables/useCanVoidEntry';
 import {
     formatBloodPressure,
+    formatHeight,
     formatTemperature,
+    formatWeight,
     vitalFlag,
 } from '@/lib/clinical';
 import patientsRoutes from '@/routes/patients';
@@ -55,6 +57,8 @@ type Vital = {
     oxygen_device: string | null;
     o2: number | null;
     glucose: number | null;
+    height_inches: number | null;
+    weight_kg: number | null;
 };
 
 const props = defineProps<{
@@ -97,6 +101,8 @@ type VitalForm = {
     oxygen_device: string | null;
     o2: number | null;
     glucose: number | null;
+    height: string | null;
+    weight_kg: number | null;
 };
 
 const blankForm = (): VitalForm => ({
@@ -120,6 +126,8 @@ const blankForm = (): VitalForm => ({
     oxygen_device: null,
     o2: null,
     glucose: null,
+    height: null,
+    weight_kg: null,
 });
 
 const form = useForm<VitalForm>(blankForm());
@@ -221,6 +229,8 @@ const rows: FlowsheetRow[] = [
     { key: 'pain_goal', label: 'Comfort goal', group: 'Pain' },
     { key: 'pain_location', label: 'Location', group: 'Pain' },
     { key: 'pain_descriptors', label: 'Descriptors', group: 'Pain' },
+    { key: 'height', label: 'Height', unit: 'ft/in', group: 'Other' },
+    { key: 'weight_kg', label: 'Weight', unit: 'kg', group: 'Other' },
     { key: 'glucose', label: 'Glucose', unit: 'mg/dL', group: 'Other' },
     { key: 'abdominal_girth', label: 'Abdominal girth', group: 'Other' },
 ];
@@ -309,6 +319,16 @@ const columns = computed<FlowsheetColumn[]>(() =>
                             ),
                         )
                         .join(', ') ?? null,
+                ),
+                height: text(
+                    vital.height_inches !== null
+                        ? formatHeight(vital.height_inches)
+                        : null,
+                ),
+                weight_kg: text(
+                    vital.weight_kg !== null
+                        ? formatWeight(vital.weight_kg)
+                        : null,
                 ),
                 glucose: {
                     display: vital.glucose?.toString() ?? '—',
@@ -622,6 +642,31 @@ const columns = computed<FlowsheetColumn[]>(() =>
                     <div
                         class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                     >
+                        <div class="space-y-1.5">
+                            <Label for="height">Height (ft/in)</Label>
+                            <Input
+                                id="height"
+                                v-model="form.height"
+                                placeholder="5'6&quot;"
+                                autocomplete="off"
+                                class="clinical-num"
+                            />
+                            <InputError :message="form.errors.height" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <Label for="weight_kg">Weight (kg)</Label>
+                            <Input
+                                id="weight_kg"
+                                v-model.number="form.weight_kg"
+                                type="number"
+                                step="0.1"
+                                min="0.5"
+                                max="500"
+                                placeholder="70.0"
+                                class="clinical-num"
+                            />
+                            <InputError :message="form.errors.weight_kg" />
+                        </div>
                         <div class="space-y-1.5">
                             <Label for="glucose">Glucose (mg/dL)</Label>
                             <Input
